@@ -22,11 +22,11 @@ variable "label_order" {
   description = "label order, e.g. `name`,`application`."
 }
 
-variable "attributes" {
-  type        = list(string)
-  default     = []
-  description = "Additional attributes (e.g. `1`)."
-}
+#variable "attributes" {
+#  type        = list(string)
+#  default     = []
+#  description = "Additional attributes (e.g. `1`)."
+#}
 
 
 variable "managedby" {
