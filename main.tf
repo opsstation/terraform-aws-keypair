@@ -1,12 +1,22 @@
+##-----------------------------------------------------------------------------
+#Module      : Labels
+#Description : Terraform module to create consistent naming for multiple names.
+##-----------------------------------------------------------------------------
+
 module "labels" {
-  source      = "git::git@github.com:opsstation/terraform-aws-labels.git?ref=v1.0.0"
+  source      = "opsstation/labels/multicloud"
+  version     = "1.0.0"
   name        = var.name
-  environment = var.environment
   repository  = var.repository
-  attributes  = var.attributes
-  label_order = var.label_order
+  environment = var.environment
   managedby   = var.managedby
+  label_order = var.label_order
+  extra_tags = {
+    Owner      = "Sohan"
+    CostCenter = "Finance"
+  }
 }
+
 
 ##----------------------------------------------------------------------------------
 ## resource for generating or importing an SSH public key file into AWS.
